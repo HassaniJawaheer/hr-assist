@@ -69,7 +69,7 @@ def test_threshold_cannot_repair_ordering_but_larger_top_k_can(calibration_facto
     assert result.recommendation.top_k == 4
     assert result.recommendation.threshold == 1.0
     assert result.recommendation.balanced_success == 1.0
-    assert max(trial.balanced_success for trial in result.trials if trial.top_k == 3) == 0.5
+    assert max(trial.balanced_success for trial in result.trials if trial.top_k == 3) == 1 / 3
 
 
 def test_tie_breaks_by_fewer_passages_then_smaller_top_k_then_higher_threshold(calibration_factory):
@@ -106,12 +106,12 @@ def test_missing_class_prevents_recommendation(calibration_factory, keep):
 
 def test_empty_rankings_are_scored_and_all_empty_need_explicit_threshold(calibration_factory):
     result = calibrate(calibration_factory(answer_hits=[]))
-    assert result.recommendation.balanced_success == 0.5
+    assert result.recommendation.balanced_success == 1 / 3
     assert result.recommendation.metrics.incorrect_local_abstention_rate.value == 1.0
     empty = calibration_factory(answer_hits=[], unanswerable_hits=[])
     with pytest.raises(ValueError, match="score fini"):
         calibrate(empty)
-    assert calibrate(empty, thresholds=(0.0,)).recommendation.balanced_success == 0.5
+    assert calibrate(empty, thresholds=(0.0,)).recommendation.balanced_success == 1 / 3
 
 
 def test_final_evaluation_cannot_be_used_for_calibration(calibration_factory):
@@ -130,3 +130,20 @@ def test_top_k_is_limited_to_recorded_candidates(calibration_factory):
     result = calibrate(calibration_factory(), top_ks=(10,))
     assert result.recommendation.top_k == 10
     assert result.recommendation.effective_top_k == 6
+
+
+@pytest.mark.parametrize("answer_count", [1, 3])
+def test_coverage_has_twice_the_weight_of_abstention(calibration_factory, answer_count):
+    report = calibration_factory([("full", 0.5)], [("noise", 0.8)])
+    answers = tuple(replace(report.questions[0], question_id=f"A{index}")
+                    for index in range(answer_count))
+    report = replace(report, questions=answers + (report.questions[1],))
+    result = calibrate(report, thresholds=(0.5, 0.9))
+    covered, abstained = result.trials
+    assert covered.metrics.stages["selected"].coverage_all.complete_coverage == 1.0
+    assert covered.metrics.correct_local_abstention_rate.value == 0.0
+    assert covered.balanced_success == pytest.approx(2 / 3)
+    assert abstained.metrics.stages["selected"].coverage_all.complete_coverage == 0.0
+    assert abstained.metrics.correct_local_abstention_rate.value == 1.0
+    assert abstained.balanced_success == pytest.approx(1 / 3)
+    assert result.recommendation.threshold == 0.5

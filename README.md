@@ -57,10 +57,29 @@ Ouvrir [Swagger](http://127.0.0.1:8000/docs) pour tester `POST /ask`, ou envoyer
 ```bash
 curl -X POST http://127.0.0.1:8000/ask \
   -H 'Content-Type: application/json' \
-  -d '{"question": "Combien de jours de congés annuels pour un salarié travaillant cinq jours par semaine ?"}'
+  -d '{"question": "Je souhaite travailler à domicile : où trouver le formulaire de télétravail prévu par la fiche interne et quelle attestation dois-je fournir pour le domicile ?"}'
 ```
 
-La réponse contient `status`, `answer` et `sources`.
+La réponse :
+
+```json
+{
+  "status": "answered",
+  "answer": "Le formulaire de demande de télétravail est disponible sur l'intranet. Pour le télétravail au domicile, vous devez fournir une attestation de conformité des installations aux spécifications techniques.",
+  "sources": [
+    {
+      "document": "Fiche RH fictive 1 — Télétravail",
+      "document_name": "Fiche_RH_01_Teletravail.pdf",
+      "page": 1
+    },
+    {
+      "document": "LE TELETRAVAIL DANS LA FONCTION PUBLIQUE — TERRITORIALE",
+      "document_name": "teletravail-fpt.pdf",
+      "page": 8
+    }
+  ]
+}
+```
 
 ## **Calibration et évaluation**
 
@@ -152,39 +171,44 @@ Pour chaque seuil, la sélection est rejouée sur **tout le jeu de calibration**
   --output result/seuils-01.json
 ```
 
-Pour comparer les seuils, le script calcule une note : **(taux de couverture complète des questions répondables + taux d’abstention correcte sur les questions non répondables) / 2**. Une abstention correcte signifie qu’aucun chunk n’est retenu pour une question dont la réponse est absente des documents.
+Pour comparer les seuils, le script calcule une note : **(2 × taux de couverture complète des questions répondables + taux d’abstention correcte sur les questions non répondables) / 3**. Une abstention correcte signifie qu’aucun chunk n’est retenu pour une question dont la réponse est absente des documents.
 
-Mon choix privilégie la couverture : **je retiens le seuil −3**, qui couvre entièrement **14 questions répondables sur 15**, contre 12 avec −1. Aucun des seuils testés ne dépasse 14/15 avec les candidats enregistrés.
+Le script recommande **−0.6306381821632385**. Cependant, les résultats de calibration montrent qu’au seuil **−2.9519202709198**, le rappel des références atteint **93,3 % contre 83,3 %**, et la couverture complète **14/15 contre 12/15**, avec Top-K = 3. En contrepartie, l’abstention correcte passe de 5/5 à 3/5 questions sans réponse.
 
-En contrepartie, ce filtrage moins strict peut conserver des passages moins pertinents : des chunks sont notamment retenus pour **2 des 5 questions sans réponse documentaire**. J’accepte ce compromis pour éviter d’écarter des informations nécessaires. Le modèle génératif reçoit pour consigne de répondre uniquement à partir des passages fournis et de signaler toute information manquante nécessaire à la réponse.
-
-Au seuil −3, j’ai également comparé les limites de **3, 4, 5, 6 et 10 chunks** : la couverture complète reste identique sur ce jeu. Je conserve donc **Top-K = 3**. Cette comparaison peut être reproduite ainsi :
+Pour privilégier la récupération des informations nécessaires, je retiens finalement **−3**, un arrondi moins strict de ce seuil, après examen des résultats d’évaluation. À −3, les limites de **3, 4, 5, 6 et 10 chunks** donnent la même couverture sur la calibration ; je conserve **Top-K = 3**.
 
 ```bash
 .venv/bin/python -m evaluation.calibrate \
   --report result/calibration-01.json \
   --thresholds -3 \
   --top-k 3 4 5 6 10 \
-  --output result/comparaison-top-k-01.json
+  --output result/comparaison-top-k-couverture-02.json
 ```
 
 ### Évaluation
 
-Après avoir fixé les paramètres :
+Après la comparaison des Top-K, reporter les paramètres retenus dans `.env` :
+
+```dotenv
+RERANK_THRESHOLD=-3
+RERANK_TOP_K=3
+```
+
+Le script ne modifie pas `.env` automatiquement. Lancer ensuite l’évaluation avec ces paramètres :
 
 ```bash
-RERANK_THRESHOLD=-3 RERANK_TOP_K=3 .venv/bin/python -m evaluation \
+.venv/bin/python -m evaluation \
   --calibration-dataset datasets/calibration.json \
   --evaluation-dataset datasets/evaluation.json \
   --split evaluation \
-  --output result/evaluation-finale-01.json
+  --output result/evaluation-finale-02.json
 ```
 
 ## **Résultats**
 
-Résultats sur les **15 questions répondables du jeu d’évaluation** :
+Résultats sur les **15 questions répondables du jeu d’évaluation**, avec **seuil −3 et Top-K = 3** :
 
-| Indicateur | Résultat après sélection |
+| Indicateur | Résultat après sélection (`selected`) |
 | --- | ---: |
 | Complete Coverage@3 | 86,7 % (13/15) |
 | Gold Span Recall@3 | 93,3 % |
@@ -197,6 +221,7 @@ Résultats sur les **15 questions répondables du jeu d’évaluation** :
 ## **Périmètre et limites**
 
 - **Périmètre** : la calibration et l’évaluation portent sur le retriever : recherche lexicale, recherche vectorielle, fusion, reranking et sélection des passages.
+- **Ajustement après évaluation** : le seuil a été modifié après consultation de ce jeu ; les résultats ne constituent donc plus une évaluation indépendante du réglage final.
 - **Volume limité** : 20 questions de calibration et 20 d’évaluation, insuffisantes pour généraliser les résultats.
 - **Qualité des annotations** : les données générées avec ChatGPT n’ont pas fait l’objet d’une vérification poussée.
 

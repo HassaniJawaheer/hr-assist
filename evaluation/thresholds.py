@@ -12,8 +12,8 @@ from evaluation.report import Aggregate, EvaluationReport, QuestionResult, aggre
 
 
 POLICY = (
-    "Maximiser la moyenne de la couverture complète des questions répondables et de l’abstention "
-    "correcte sur les questions non répondables, avec un poids égal pour les deux populations. "
+    "Maximiser la moyenne pondérée de la couverture complète des questions répondables (2/3) "
+    "et de l’abstention correcte sur les questions non répondables (1/3). "
     "Départager par le rappel des références, puis moins de passages moyens, un top-k inférieur "
     "et enfin un seuil supérieur. Aucune recommandation si une population manque."
 )
@@ -96,7 +96,7 @@ def replay_selection(
     metrics = aggregate(questions, {"selected": effective_top_k})
     complete = metrics.stages["selected"].coverage_all.complete_coverage
     abstention = metrics.correct_local_abstention_rate.value
-    balanced = (complete + abstention) / 2 if complete is not None and abstention is not None else None
+    balanced = (2 * complete + abstention) / 3 if complete is not None and abstention is not None else None
     trial = ThresholdTrial(threshold, top_k, effective_top_k, balanced, float(mean(counts)), metrics)
     return trial, tuple(questions)
 

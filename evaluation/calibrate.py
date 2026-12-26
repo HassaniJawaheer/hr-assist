@@ -31,8 +31,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         print("Pas de recommandation : il faut des questions valides répondables et non répondables.")
     else:
         best = result.recommendation
-        print(f"Proposition selon le critère documenté : RERANK_THRESHOLD={best.threshold!r}, "
-              f"RERANK_TOP_K={best.top_k}. La configuration de l’application reste inchangée.")
+        print(f"Paramètres recommandés : RERANK_THRESHOLD={best.threshold!r}, "
+              f"RERANK_TOP_K={best.top_k}.")
     return 2 if any(question.status != "ok" for question in report.questions) else 0
 
 

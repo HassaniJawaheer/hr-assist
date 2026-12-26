@@ -1,0 +1,291 @@
+[
+  {
+    "question_id": "CAL001",
+    "question": "Je souhaite travailler à domicile : où trouver le formulaire de télétravail prévu par la fiche interne et quelle attestation dois-je fournir pour le domicile ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "Fiche_RH_01_Teletravail.pdf",
+        "page": 1,
+        "text": "la fiche de demande de télétravail disponible sur l’intranet"
+      },
+      {
+        "alternatives": [
+          {
+            "document_name": "teletravail-fpt.pdf",
+            "page": 8,
+            "text": "Attestation de conformité des installations aux spécifications techniques (en cas de télétravail au domicile)."
+          },
+          {
+            "document_name": "teletravail-fpt.pdf",
+            "page": 9,
+            "text": "l’agent doit joindre à sa demande une attestation de conformité des installations aux spécifications techniques"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question_id": "CAL002",
+    "question": "À combien de jours de congés annuels a droit un agent à temps plein qui travaille cinq jours par semaine ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "alternatives": [
+          {
+            "document_name": "Fiche_RH_02_Conges_annuels.pdf",
+            "page": 1,
+            "text": "Un agent à temps plein qui travaille cinq jours par semaine a droit à 25 jours de congés annuels."
+          },
+          {
+            "document_name": "temps-travail-cgfp.pdf",
+            "page": 2,
+            "text": "25 jours de congés annuels pour un agent à temps complet travaillant 5 jours"
+          },
+          {
+            "document_name": "temps-travail-cgfp.pdf",
+            "page": 14,
+            "text": "un agent travaillant 5 jours à droit à 25 jours de congés annuels par an (5*5) quel que soit sa durée de service"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question_id": "CAL003",
+    "question": "Dans la procédure interne, qui doit valider ma demande de formation en premier ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "Fiche_RH_03_Formation.pdf",
+        "page": 1,
+        "text": "L’agent soumet sa demande de formation à son chef de service pour validation."
+      }
+    ]
+  },
+  {
+    "question_id": "CAL004",
+    "question": "Je viens d'obtenir un arrêt de travail. À quel service dois-je remettre mon justificatif ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "Fiche_RH_04_Arret_de_travail.pdf",
+        "page": 1,
+        "text": "l’agent transmet son justificatif d’arrêt directement au service des ressources humaines"
+      }
+    ]
+  },
+  {
+    "question_id": "CAL005",
+    "question": "Un agent contractuel de droit public est-il éligible au télétravail au même titre qu'un fonctionnaire titulaire ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "teletravail-fpt.pdf",
+        "page": 3,
+        "text": "Les fonctionnaires titulaires et les agents contractuels de droit public peuvent bénéficier du télétravail"
+      }
+    ]
+  },
+  {
+    "question_id": "CAL006",
+    "question": "Si je change de poste ou de lieu de télétravail, dois-je recommencer la démarche d'autorisation ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "alternatives": [
+          {
+            "document_name": "teletravail-fpt.pdf",
+            "page": 5,
+            "text": "En cas de changement de fonctions ou de lieu de télétravail, l’agent doit renouveler sa demande"
+          },
+          {
+            "document_name": "teletravail-fpt.pdf",
+            "page": 11,
+            "text": "En cas de changement de fonctions ou de lieu de télétravail, l’agent doit renouveler sa demande"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question_id": "CAL007",
+    "question": "Combien de temps l'autorité territoriale a-t-elle pour répondre à une demande de télétravail, et que vaut son silence ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "alternatives": [
+          {
+            "document_name": "teletravail-fpt.pdf",
+            "page": 8,
+            "text": "L’autorité territoriale dispose d’un délai d’1 mois maximum à compter de la réception de la demande de télétravail ou de son renouvellement."
+          },
+          {
+            "document_name": "teletravail-fpt.pdf",
+            "page": 11,
+            "text": "Délai de réponse d’un mois"
+          }
+        ]
+      },
+      {
+        "document_name": "teletravail-fpt.pdf",
+        "page": 9,
+        "text": "Le silence de l’administration vaut rejet de la demande"
+      }
+    ]
+  },
+  {
+    "question_id": "CAL008",
+    "question": "Si je loue un espace de coworking que ma collectivité ne propose pas, mon employeur est-il obligé de payer sa location ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "alternatives": [
+          {
+            "document_name": "teletravail-fpt.pdf",
+            "page": 3,
+            "text": "l’employeur n’a aucune obligation de prendre en charge le coût de location d’un tiers-lieu qui serait distinct ou différent de celui qu’il propose"
+          },
+          {
+            "document_name": "teletravail-fpt.pdf",
+            "page": 12,
+            "text": "l’employeur n’est pas tenu de prendre en charge le coût de location d’un tiers-lieu qu’il n’a pas mis à disposition des agents"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question_id": "CAL009",
+    "question": "La confidentialité des données personnelles traitées doit-elle être garantie au même niveau chez moi et au bureau, quel que soit l'ordinateur utilisé ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "teletravail-fpt.pdf",
+        "page": 15,
+        "text": "Le niveau de sécurité et de confidentialité des données personnelles traitées doit être le même, quel que soit l’équipement utilisé ou le lieu de travail"
+      }
+    ]
+  },
+  {
+    "question_id": "CAL010",
+    "question": "Quelle différence le guide fait-il entre un emploi à temps non complet et un temps partiel ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "temps-travail-cgfp.pdf",
+        "page": 3,
+        "text": "Un emploi à temps non complet se caractérise par une durée hebdomadaire inférieure à 35 heures."
+      },
+      {
+        "document_name": "temps-travail-cgfp.pdf",
+        "page": 3,
+        "text": "Le temps partiel constitue un droit ou une autorisation accordé à un agent d’exercer pendant une période déterminée ses fonctions pour une durée inférieure à celle prévue pour l’emploi qu’il occupe normalement."
+      }
+    ]
+  },
+  {
+    "question_id": "CAL011",
+    "question": "Lorsque la journée de solidarité est fixée un jour férié, combien d'heures doit effectuer un agent à temps complet et peut-on choisir le 1er mai ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "temps-travail-cgfp.pdf",
+        "page": 6,
+        "text": "La journée travaillée est limitée à 7 heures de travail pour un agent à temps complet"
+      },
+      {
+        "alternatives": [
+          {
+            "document_name": "temps-travail-cgfp.pdf",
+            "page": 6,
+            "text": "Les agents travaillent un jour férié normalement chômé, à l’exception du 1er mai."
+          },
+          {
+            "document_name": "temps-travail-cgfp.pdf",
+            "page": 9,
+            "text": "La journée de solidarité ne peut être accomplie le 1er mai."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question_id": "CAL012",
+    "question": "Une formation professionnelle acceptée par mon employeur est-elle prise en compte comme du travail effectif pour mes droits à pension ou à avancement ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "temps-travail-cgfp.pdf",
+        "page": 10,
+        "text": "la formation professionnelle décidée par l’employeur ou acceptée par lui constitue un temps de travail effectif pour le calcul des droits à pension ou à avancement"
+      }
+    ]
+  },
+  {
+    "question_id": "CAL013",
+    "question": "En règle générale, les trajets quotidiens entre le domicile et le lieu de travail sont-ils intégrés au temps de travail effectif ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "temps-travail-cgfp.pdf",
+        "page": 11,
+        "text": "Le temps de trajet domicile-travail est exclu du temps de travail effectif"
+      }
+    ]
+  },
+  {
+    "question_id": "CAL014",
+    "question": "Combien d'heures sont rémunérées sur une année, selon le calcul du guide sur le temps de travail à 35 heures hebdomadaires ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "temps-travail-cgfp.pdf",
+        "page": 3,
+        "text": "= 1 820 heures payées par an"
+      }
+    ]
+  },
+  {
+    "question_id": "CAL015",
+    "question": "Dans le cadre d'une permanence hors horaires habituels, où l'agent doit-il se trouver et quels jours cette obligation peut-elle s'appliquer ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "temps-travail-cgfp.pdf",
+        "page": 17,
+        "text": "la permanence correspond à l'obligation faite à un agent de se trouver sur son lieu de travail habituel, ou un lieu désigné par son chef de service, pour nécessité de service, un samedi, un dimanche ou lors d'un jour férié"
+      }
+    ]
+  },
+  {
+    "question_id": "CAL016",
+    "question": "Quel numéro de téléphone dois-je appeler en cas de problème de connexion à mon espace RH ?",
+    "answerable": false,
+    "gold_spans": []
+  },
+  {
+    "question_id": "CAL017",
+    "question": "Quel est le plafond annuel de remboursement des frais d'inscription à une formation dans cette collectivité ?",
+    "answerable": false,
+    "gold_spans": []
+  },
+  {
+    "question_id": "CAL018",
+    "question": "Selon la fiche interne, dans quel délai maximal faut-il envoyer le justificatif d'arrêt de travail aux ressources humaines ?",
+    "answerable": false,
+    "gold_spans": []
+  },
+  {
+    "question_id": "CAL019",
+    "question": "Quel nombre maximum d'agents du même service est autorisé à télétravailler simultanément dans cette collectivité ?",
+    "answerable": false,
+    "gold_spans": []
+  },
+  {
+    "question_id": "CAL020",
+    "question": "Quelles démarches dois-je effectuer pour changer le RIB sur lequel mon salaire est versé ?",
+    "answerable": false,
+    "gold_spans": []
+  }
+]

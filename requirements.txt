@@ -1,0 +1,14 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.6.0+cpu
+fastapi==0.115.12
+uvicorn==0.34.2
+pydantic==2.11.4
+pydantic-settings==2.9.1
+pymupdf==1.26.6
+sentence-transformers==3.4.1
+transformers==4.49.0
+rank-bm25==0.2.2
+numpy==2.2.5
+openai==1.78.1
+httpx==0.28.1
+pytest==8.3.5

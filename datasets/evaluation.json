@@ -1,0 +1,270 @@
+[
+  {
+    "question_id": "EVAL001",
+    "question": "Mon responsable de service a validé ma fiche de demande de télétravail. À qui doit-il maintenant la transmettre ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "Fiche_RH_01_Teletravail.pdf",
+        "page": 1,
+        "text": "Après validation, le responsable transmet la demande aux ressources humaines."
+      }
+    ]
+  },
+  {
+    "question_id": "EVAL002",
+    "question": "Je pense que mon compteur de congés est incorrect. Dans quelle rubrique puis-je vérifier mon solde et qui dois-je contacter en cas d'erreur ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "Fiche_RH_02_Conges_annuels.pdf",
+        "page": 1,
+        "text": "Il peut consulter son solde dans son espace RH, à la rubrique « Mes congés »."
+      },
+      {
+        "document_name": "Fiche_RH_02_Conges_annuels.pdf",
+        "page": 1,
+        "text": "S’il constate un écart dans son solde, il contacte le service des ressources humaines."
+      }
+    ]
+  },
+  {
+    "question_id": "EVAL003",
+    "question": "Ma demande de formation a été acceptée. À qui la transmettre et combien de temps avant le début de la session ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "Fiche_RH_03_Formation.pdf",
+        "page": 1,
+        "text": "Une fois la demande validée, l’agent la transmet au référent formation de sa direction au moins quinze jours avant le début de la session."
+      }
+    ]
+  },
+  {
+    "question_id": "EVAL004",
+    "question": "En plus de l'envoi du justificatif, qui dois-je avertir de mon absence en cas d'arrêt de travail ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "Fiche_RH_04_Arret_de_travail.pdf",
+        "page": 1,
+        "text": "informe son responsable hiérarchique de son absence."
+      }
+    ]
+  },
+  {
+    "question_id": "EVAL005",
+    "question": "À temps complet, hors dérogation, combien de jours maximum puis-je télétravailler par semaine et combien de jours au minimum dois-je travailler sur site ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "alternatives": [
+          {
+            "document_name": "teletravail-fpt.pdf",
+            "page": 1,
+            "text": "maximum 3 jours en télétravail et minimum 2 jours en présentiel dans la semaine pour un agent à temps complet"
+          },
+          {
+            "document_name": "teletravail-fpt.pdf",
+            "page": 4,
+            "text": "Les jours en télétravail sont plafonnés à 3 jours maximum par semaine pour un agent à temps plein, soit un minimum de 2 jours en présentiel dans la semaine"
+          },
+          {
+            "document_name": "teletravail-fpt.pdf",
+            "page": 7,
+            "text": "Les modes d’exercice du télétravail : fixe le nombre de jours télétravaillables, dans la limite réglementaire de 3 jours maximum, soit 2 jours minimum en présentiel dans la semaine"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question_id": "EVAL006",
+    "question": "Une catastrophe naturelle rend l'accès aux bureaux difficile. L'employeur public peut-il exceptionnellement organiser le télétravail sans qu'il relève du volontariat ordinaire ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "alternatives": [
+          {
+            "document_name": "teletravail-fpt.pdf",
+            "page": 8,
+            "text": "Donc il n’est pas possible d’imposer le télétravail à un agent (sauf circonstances exceptionnelles)."
+          },
+          {
+            "document_name": "teletravail-fpt.pdf",
+            "page": 8,
+            "text": "Il est possible pour l’employeur public de mettre en place le télétravail, en cas de circonstances exceptionnelles durables, afin de concilier protection des agents et continuité du service public."
+          }
+        ]
+      },
+      {
+        "document_name": "teletravail-fpt.pdf",
+        "page": 8,
+        "text": "Exemple : réponse à une pandémie ou une catastrophe naturelle"
+      }
+    ]
+  },
+  {
+    "question_id": "EVAL007",
+    "question": "Si ma demande de télétravail est refusée, l'administration est-elle tenue de justifier son refus et de me recevoir au préalable ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "teletravail-fpt.pdf",
+        "page": 9,
+        "text": "Le refus de l’administration doit obligatoirement être motivé en droit et en fait, et donner lieu à un entretien préalable avec l’agent"
+      }
+    ]
+  },
+  {
+    "question_id": "EVAL008",
+    "question": "Dans le guide, pour les journées de télétravail effectuées en 2024, quels étaient le montant journalier du forfait et son plafond annuel ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "teletravail-fpt.pdf",
+        "page": 13,
+        "text": "le montant limite du forfait télétravail est fixé à 282,24 euros pour l’indemnisation des jours télétravail effectués au titre de l’année 2024."
+      },
+      {
+        "document_name": "teletravail-fpt.pdf",
+        "page": 13,
+        "text": "le montant reste à 2,88 euros par journée de télétravail."
+      }
+    ]
+  },
+  {
+    "question_id": "EVAL009",
+    "question": "Quel préavis s'applique normalement quand je mets fin à mon télétravail, et quelle est sa durée pendant la période d'adaptation ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "teletravail-fpt.pdf",
+        "page": 16,
+        "text": "Un délai de prévenance de 2 mois doit être respecté."
+      },
+      {
+        "document_name": "teletravail-fpt.pdf",
+        "page": 16,
+        "text": "Pendant la période d’adaptation, ce délai de prévenance est réduit à 1 mois"
+      }
+    ]
+  },
+  {
+    "question_id": "EVAL010",
+    "question": "Je suis à temps partiel et mon lundi est habituellement non travaillé. Puis-je récupérer un jour férié qui tombe ce lundi ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "temps-travail-cgfp.pdf",
+        "page": 7,
+        "text": "Un agent à temps partiel ayant habituellement son jour de repos le lundi ne peut prétendre à une récupération si un jour férié tombe ce même jour."
+      }
+    ]
+  },
+  {
+    "question_id": "EVAL011",
+    "question": "Pendant une astreinte dans mon logement de fonction, comment sont décomptés le temps d'attente sans intervention et le temps de déplacement lié à une intervention ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "temps-travail-cgfp.pdf",
+        "page": 12,
+        "text": "les périodes durant lesquelles un agent est astreint à résider dans le logement de fonction mis gratuitement à sa disposition, sans obligation particulière de service (sans intervention), ne font pas partie de son temps de travail effectif."
+      },
+      {
+        "document_name": "temps-travail-cgfp.pdf",
+        "page": 10,
+        "text": "le temps d’intervention pendant la période d’astreinte, y compris le temps de déplacement, sont assimilés à du temps de travail effectif."
+      }
+    ]
+  },
+  {
+    "question_id": "EVAL012",
+    "question": "Hors congés bonifiés, combien de jours consécutifs puis-je m'absenter au maximum au titre de mes congés annuels ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "temps-travail-cgfp.pdf",
+        "page": 14,
+        "text": "L'absence de service est limitée à 31 jours consécutifs. Cette règle ne s'applique pas quand l’agent bénéficie de congés bonifiés."
+      }
+    ]
+  },
+  {
+    "question_id": "EVAL013",
+    "question": "Dans un dispositif d'horaires variables avec crédit-débit, quels sont les plafonds de report d'heures pour une période de quinze jours et pour une période d'un mois ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "temps-travail-cgfp.pdf",
+        "page": 15,
+        "text": "le plafond étant fixé à 6 heures pour une période de référence d’une quinzaine et à 12 heures pour une période de référence d’un mois."
+      }
+    ]
+  },
+  {
+    "question_id": "EVAL014",
+    "question": "Le guide prévoit-il la même majoration pour une heure supplémentaire de nuit et une heure supplémentaire effectuée un dimanche ? Quels sont les deux taux ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "temps-travail-cgfp.pdf",
+        "page": 16,
+        "text": "L’heure supplémentaire est majorée de 100% en cas de travail supplémentaire de nuit."
+      },
+      {
+        "document_name": "temps-travail-cgfp.pdf",
+        "page": 17,
+        "text": "L’heure supplémentaire rémunérée est majorée de 66% en cas de travail supplémentaire un dimanche ou un jour férié."
+      }
+    ]
+  },
+  {
+    "question_id": "EVAL015",
+    "question": "Je suis en télétravail : dois-je respecter les horaires de l'arrêté individuel et ma pause déjeuner compte-t-elle comme du travail si je dois rester à disposition de mon employeur ?",
+    "answerable": true,
+    "gold_spans": [
+      {
+        "document_name": "teletravail-fpt.pdf",
+        "page": 14,
+        "text": "L’agent en télétravail doit respecter les horaires de travail précisés dans l’arrêté individuel."
+      },
+      {
+        "document_name": "temps-travail-cgfp.pdf",
+        "page": 11,
+        "text": "La pause méridienne est comprise dans le temps de travail dès lors que le personnel est à la disposition de son employeur."
+      }
+    ]
+  },
+  {
+    "question_id": "EVAL016",
+    "question": "Quelle adresse électronique utiliser pour joindre le référent formation de ma direction ?",
+    "answerable": false,
+    "gold_spans": []
+  },
+  {
+    "question_id": "EVAL017",
+    "question": "Quelle est la date limite de report des congés annuels non pris l'année précédente dans cette collectivité ?",
+    "answerable": false,
+    "gold_spans": []
+  },
+  {
+    "question_id": "EVAL018",
+    "question": "Quel est le nom du logiciel VPN que je dois installer pour télétravailler dans cette collectivité ?",
+    "answerable": false,
+    "gold_spans": []
+  },
+  {
+    "question_id": "EVAL019",
+    "question": "À quelles heures exactes commence et se termine la plage fixe de présence obligatoire le matin pour l'équipe de la DSIN ?",
+    "answerable": false,
+    "gold_spans": []
+  },
+  {
+    "question_id": "EVAL020",
+    "question": "Quel est le taux de participation de la collectivité au prix de mon abonnement de transport en commun domicile-travail ?",
+    "answerable": false,
+    "gold_spans": []
+  }
+]

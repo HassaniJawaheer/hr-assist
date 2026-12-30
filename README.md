@@ -83,13 +83,13 @@ La réponse :
 
 ## **Calibration et évaluation**
 
-Pour mesurer les performances de l’application, je me suis concentré sur la recherche documentaire et le réglage de la sélection des passages. L’objectif est de vérifier qu’à partir d’une question, le système retrouve les informations nécessaires pour y répondre.
+J’ai d’abord évalué la recherche documentaire et réglé la sélection des passages. L’objectif est de vérifier qu’à partir d’une question, le système retrouve les informations nécessaires pour y répondre.
 
 ### Données utilisées
 
 J’ai complété les quatre PDF fournis avec deux documents recherchés en ligne : [teletravail-fpt.pdf](data/teletravail-fpt.pdf) et [temps-travail-cgfp.pdf](data/temps-travail-cgfp.pdf).
 
-À partir de ce corpus, j’ai demandé à **GPT-6.2 Sol** de produire des questions et leurs extraits de référence. J’ai constitué deux jeux distincts : **20 questions de calibration et 20 questions d’évaluation**.
+À partir de ce corpus, j’ai demandé à **GPT-6.2 Sol, avec un niveau de raisonnement élevé**, de produire des questions et leurs extraits de référence. J’ai constitué deux jeux distincts : **20 questions de calibration et 20 questions d’évaluation**.
 
 Chaque jeu contient :
 
@@ -204,7 +204,7 @@ Le script ne modifie pas `.env` automatiquement. Lancer ensuite l’évaluation 
   --output result/evaluation-finale-02.json
 ```
 
-## **Résultats**
+## **Résultats de la recherche documentaire**
 
 Résultats sur les **15 questions répondables du jeu d’évaluation**, avec **seuil −3 et Top-K = 3** :
 
@@ -218,13 +218,23 @@ Résultats sur les **15 questions répondables du jeu d’évaluation**, avec **
 - **Gold Span Recall@K** : proportion des preuves attendues entièrement couvertes, calculée par question puis moyennée.
 - **MRR** : moyenne de l’inverse du rang du premier chunk qui couvre seul au moins une référence complète ; zéro si aucun ne la couvre seul.
 
+## **Évaluation du LLM**
+
+Sur les mêmes 20 questions d’évaluation, j’ai collecté les réponses et les passages transmis au LLM. GPT-6-Luna a jugé la fidélité aux passages, la complétude, les citations et les abstentions.
+
+- **100 % de réussite sur les 16 réponses évaluables** selon le modèle juge : 14 réponses satisfaisantes avec citations correctes et 2 abstentions justifiées.
+- **3 questions sans appel au LLM** : aucun passage retenu, les scores de reranking étant tous inférieurs au seuil −3.
+- **1 sortie rejetée par la validation** (EVAL015) : la réponse brute et la cause précise n’ont pas été conservées, ce qui limite le diagnostic.
+
+Les trois cas sans appel et l’échec de validation sont exclus du taux de réussite.
+
 ## **Périmètre et limites**
 
-- **Périmètre** : la calibration et l’évaluation portent sur le retriever : recherche lexicale, recherche vectorielle, fusion, reranking et sélection des passages.
+- **Périmètre** : mesures du retriever et revue des réponses du LLM par un modèle juge, sans validation humaine indépendante.
 - **Ajustement après évaluation** : le seuil a été modifié après consultation de ce jeu ; les résultats ne constituent donc plus une évaluation indépendante du réglage final.
 - **Volume limité** : 20 questions de calibration et 20 d’évaluation, insuffisantes pour généraliser les résultats.
 - **Qualité des annotations** : les données générées avec ChatGPT n’ont pas fait l’objet d’une vérification poussée.
 
 **Modèle génératif**
 
-J’ai choisi Qwen pour ses capacités multilingues, notamment pour répondre en français. Son éditeur rapporte **92,6 sur IFEval** (suivi des consignes) et **88,5 sur MMMLU** (connaissances multilingues). La génération n’a pas été évaluée dans HR Assist. [Benchmarks officiels](https://huggingface.co/Qwen/Qwen3.5-397B-A17B#benchmark-results).
+J’ai choisi Qwen pour ses capacités multilingues, notamment pour répondre en français. Son éditeur rapporte **92,6 sur IFEval** (suivi des consignes) et **88,5 sur MMMLU** (connaissances multilingues). [Benchmarks officiels](https://huggingface.co/Qwen/Qwen3.5-397B-A17B#benchmark-results).

@@ -1,13 +1,11 @@
 from hr_assist.generation import Generator
 from hr_assist.retrieval import Retriever
-from hr_assist.schemas import AskResponse, Chunk, GeneratedAnswer, ServiceError, Source
+from hr_assist.schemas import AskResponse, Chunk, GeneratedAnswer, QuestionTooLongError, ServiceError, Source
 
 
 def resolve_sources(result: GeneratedAnswer, evidence: dict[str, Chunk]) -> list[Source]:
     sources = {}
     for identifier in result.evidence_ids:
-        if identifier not in evidence:
-            raise ServiceError("La réponse du modèle contient une source invalide.", 502)
         chunk = evidence[identifier]
         for page in chunk.pages:
             key = (chunk.document_id, page)
@@ -22,10 +20,9 @@ class Assistant:
 
     def ask(self, question: str) -> AskResponse:
         try:
-            self.retriever.budget.validate_question(question)
-        except ValueError as exc:
+            result = self.retriever.search(question)
+        except QuestionTooLongError as exc:
             raise ServiceError(str(exc), 422) from exc
-        result = self.retriever.search(question)
         if not result.selected:
             return AskResponse(
                 status="insufficient_information",

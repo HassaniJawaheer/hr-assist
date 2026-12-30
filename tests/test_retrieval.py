@@ -6,7 +6,7 @@ import pytest
 
 from hr_assist.indexing import LocalIndex
 from hr_assist.retrieval import Retriever, lexical_tokens, reciprocal_rank_fusion, select_passages
-from hr_assist.schemas import SearchHit
+from hr_assist.schemas import GeneratedAnswer, SearchHit
 from hr_assist.service import Assistant
 
 
@@ -79,3 +79,35 @@ def test_direct_search_rejects_long_question_before_inference(chunk, settings, b
         retriever.search("x" * (settings.question_max_tokens + 1))
     embedding.encode.assert_not_called()
     reranker.predict.assert_not_called()
+
+
+def test_loaded_index_must_match_current_embedding_dimension(chunk, settings, budget):
+    embedding = Mock()
+    embedding.get_sentence_embedding_dimension.return_value = 3
+    index = LocalIndex([], [chunk], np.array([[1.0, 0.0]]), {})
+    with pytest.raises(ValueError, match="Dimension de l'index incompatible"):
+        Retriever(settings, index, embedding, Mock(), budget)
+    embedding.encode.assert_not_called()
+
+
+def test_assistant_validates_question_once_without_revalidating_chunks(chunk, settings, budget):
+    budget.validate_question = Mock(wraps=budget.validate_question)
+    budget.fits = Mock(side_effect=AssertionError("Les chunks sont déjà validés."))
+    embedding = Mock()
+    embedding.get_sentence_embedding_dimension.return_value = 2
+    embedding.encode.return_value = np.array([1.0, 0.0])
+    reranker = Mock()
+    reranker.predict.return_value = np.array([2.0])
+    index = LocalIndex([], [chunk], np.array([[1.0, 0.0]]), {})
+    retriever = Retriever(settings, index, embedding, reranker, budget)
+    generator = Mock()
+    generator.generate.return_value = GeneratedAnswer(
+        status="answered", answer="La validation est requise.", evidence_ids=["EVIDENCE_01"],
+    )
+    result = Assistant(retriever, generator).ask("validation")
+    assert result.status == "answered"
+    assert result.sources[0].document_name == chunk.document_name
+    budget.validate_question.assert_called_once_with("validation")
+    budget.fits.assert_not_called()
+    embedding.encode.assert_called_once()
+    reranker.predict.assert_called_once()

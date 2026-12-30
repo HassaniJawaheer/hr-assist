@@ -43,6 +43,8 @@ def encode_passages(model, texts: list[str], budget: TokenBudget) -> np.ndarray:
     if any(not budget.fits(text) for text in texts):
         raise ValueError("Un passage dépasse la limite des modèles.")
     inputs = [budget.settings.embedding_passage_prefix + text for text in texts]
+    if any(len(budget.embedding.encode(text)) > budget.embedding_limit for text in inputs):
+        raise ValueError("Un passage avec son préfixe dépasse la limite du modèle d'embedding.")
     return np.asarray(model.encode(
         inputs, batch_size=16, normalize_embeddings=True, convert_to_numpy=True,
         show_progress_bar=False,

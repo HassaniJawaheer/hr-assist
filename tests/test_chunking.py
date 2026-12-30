@@ -64,3 +64,15 @@ def test_second_tokenizer_limit_is_respected(page, budget):
     assert all(len(chunk.text) <= 28 for chunk in chunks)
     for chunk in chunks:
         constrained.validate_pair("q" * 32, chunk.text)
+
+
+@pytest.mark.parametrize("passage_length", [28, 29])
+def test_pair_budget_includes_question_and_special_tokens(budget, passage_length):
+    budget.reranker_limit = 64
+    question = "q" * 32
+    passage = "p" * passage_length
+    if passage_length == 28:
+        budget.validate_pair(question, passage)
+    else:
+        with pytest.raises(ValueError, match="couple question-passage"):
+            budget.validate_pair(question, passage)

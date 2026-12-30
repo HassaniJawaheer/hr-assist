@@ -2,7 +2,7 @@ import re
 
 from hr_assist.config import Settings
 from hr_assist.documents import document_text
-from hr_assist.schemas import Chunk, Page
+from hr_assist.schemas import Chunk, Page, QuestionTooLongError
 
 
 class TokenBudget:
@@ -21,10 +21,8 @@ class TokenBudget:
         if not text.strip():
             return True
         embedding_tokens = self.embedding.encode(text, add_special_tokens=False)
-        passage_tokens = self.embedding.encode(self.settings.embedding_passage_prefix + text)
         reranker_tokens = self.reranker.encode(text, add_special_tokens=False)
         return (len(embedding_tokens) <= self.settings.chunk_max_tokens
-                and len(passage_tokens) <= self.embedding_limit
                 and len(reranker_tokens) <= self.passage_limit)
 
     def validate_question(self, question: str) -> None:
@@ -32,14 +30,12 @@ class TokenBudget:
                   for tokenizer in (self.embedding, self.reranker)]
         encoded = self.embedding.encode(self.settings.embedding_query_prefix + question)
         if max(counts) > self.settings.question_max_tokens or len(encoded) > self.embedding_limit:
-            raise ValueError(
+            raise QuestionTooLongError(
                 f"Question trop longue : maximum {self.settings.question_max_tokens} tokens. "
                 "Veuillez la reformuler sans supprimer les conditions utiles."
             )
 
     def validate_pair(self, question: str, text: str) -> None:
-        if not self.fits(text):
-            raise ValueError("Un passage dépasse les limites ; relancer l'ingestion.")
         if len(self.reranker.encode(question, text)) > self.reranker_limit:
             raise ValueError("Le couple question-passage dépasse la limite du reranker.")
 

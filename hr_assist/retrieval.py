@@ -8,7 +8,7 @@ from rank_bm25 import BM25Okapi
 
 from hr_assist.chunking import TokenBudget
 from hr_assist.config import Settings
-from hr_assist.indexing import LocalIndex, validate_embeddings
+from hr_assist.indexing import LocalIndex
 from hr_assist.schemas import RetrievalResult, SearchHit
 
 
@@ -51,9 +51,8 @@ class Retriever:
         self.bm25_index = BM25Okapi(self.tokens) if any(self.tokens) else None
         self.lock = Lock()
         dimension = embedding_model.get_sentence_embedding_dimension()
-        validate_embeddings(index.embeddings, len(index.chunks), dimension)
-        if any(not budget.fits(chunk.text) for chunk in index.chunks):
-            raise ValueError("Les chunks dépassent les limites actuelles ; relancer l'ingestion.")
+        if index.embeddings.shape[1] != dimension:
+            raise ValueError("Dimension de l'index incompatible avec le modèle d'embedding ; relancer l'ingestion.")
 
     def bm25(self, question: str) -> list[SearchHit]:
         tokens = lexical_tokens(question)

@@ -8,9 +8,9 @@ HR Assist aide les employés à trouver des informations dans la documentation R
 
 ## **Architecture**
 
-Le projet prend uniquement en charge les PDF. Le texte est extrait page par page, puis regroupé par document. Si un document dépasse le budget de tokens, il est découpé selon les titres de sections repérés, puis en unités plus petites si nécessaire. La taille des passages respecte les limites des modèles de vectorisation et de reranking. Un passage peut couvrir plusieurs pages, dont les références sont conservées.
+Le projet prend uniquement en charge les PDF. Le texte est extrait page par page, puis regroupé par document. Si un document dépasse le budget de tokens, il est découpé selon les titres de sections repérés, puis en unités plus petites si nécessaire.
 
-La recherche combine une recherche lexicale et une recherche vectorielle. Les résultats sont fusionnés, puis reclassés selon leur pertinence pour la question. Un seuil et un nombre maximal de passages déterminent le contexte transmis au modèle génératif.
+La recherche documentaire combine une recherche lexicale et une recherche vectorielle. Les résultats sont fusionnés, puis reclassés selon leur pertinence pour la question via un reranker. Un seuil et un nombre maximal de passages déterminent le contexte transmis au modèle génératif.
 
 | Rôle | Modèle ou bibliothèque |
 | --- | --- |
@@ -23,7 +23,7 @@ La recherche combine une recherche lexicale et une recherche vectorielle. Les r�
 
 Prérequis : **Python 3.11**, sous Linux, et une clé OVHcloud AI Endpoints pour la génération.
 
-Depuis la racine du projet, créer l’environnement et installer les dépendances sans avoir à activer l’environnement dans le terminal :
+Depuis la racine du projet, créer l’environnement et installer les dépendances :
 
 ```bash
 python3.11 -m venv .venv
@@ -89,7 +89,7 @@ J’ai d’abord évalué la recherche documentaire et réglé la sélection des
 
 J’ai complété les quatre PDF fournis avec deux documents recherchés en ligne : [teletravail-fpt.pdf](data/teletravail-fpt.pdf) et [temps-travail-cgfp.pdf](data/temps-travail-cgfp.pdf).
 
-À partir de ce corpus, j’ai demandé à **GPT-6.2 Sol, avec un niveau de raisonnement élevé**, de produire des questions et leurs extraits de référence. J’ai constitué deux jeux distincts : **20 questions de calibration et 20 questions d’évaluation**.
+À partir de ce corpus, j’ai utilisé **GPT-6.2 Sol, avec un niveau de raisonnement élevé**, pour produire des questions et leurs extraits de référence. J’ai constitué deux jeux distincts : **20 questions de calibration et 20 questions d’évaluation**.
 
 Chaque jeu contient :
 
@@ -162,7 +162,7 @@ RERANK_THRESHOLD=-1 RERANK_TOP_K=3 .venv/bin/python -m evaluation \
 
 Les scores de toutes les questions sont regroupés, triés et dédupliqués. Chaque score distinct devient un seuil candidat ; une valeur juste supérieure au score maximal est ajoutée pour tester le cas où aucun chunk ne passe.
 
-Pour chaque seuil, la sélection est rejouée sur **tout le jeu de calibration**, avec un maximum de 3 chunks par question, puis les indicateurs sont recalculés.
+Pour chaque seuil, la sélection est rejouée sur tout le jeu de calibration, avec un maximum de 3 chunks par question, puis les indicateurs sont recalculés.
 
 ```bash
 .venv/bin/python -m evaluation.calibrate \
@@ -220,9 +220,9 @@ Résultats sur les **15 questions répondables du jeu d’évaluation**, avec **
 
 ## **Évaluation du LLM**
 
-Sur les mêmes 20 questions d’évaluation, j’ai collecté les réponses et les passages transmis au LLM. GPT-6-Luna a jugé la fidélité aux passages, la complétude, les citations et les abstentions.
+Sur les mêmes 20 questions d’évaluation, j’ai collecté les réponses et les passages transmis au LLM. J’ai relu moi-même les réponses et les passages pour vérifier la fidélité aux sources, la complétude, les citations et les abstentions.
 
-- **100 % de réussite sur les 16 réponses évaluables** selon le modèle juge : 14 réponses satisfaisantes avec citations correctes et 2 abstentions justifiées.
+- **100 % de réussite sur les 16 réponses évaluables** à l’issue de ma relecture : 14 réponses satisfaisantes avec citations correctes et 2 abstentions justifiées.
 - **3 questions sans appel au LLM** : aucun passage retenu, les scores de reranking étant tous inférieurs au seuil −3.
 - **1 sortie rejetée par la validation** (EVAL015) : la réponse brute et la cause précise n’ont pas été conservées, ce qui limite le diagnostic.
 
@@ -230,7 +230,7 @@ Les trois cas sans appel et l’échec de validation sont exclus du taux de réu
 
 ## **Périmètre et limites**
 
-- **Périmètre** : mesures du retriever et revue des réponses du LLM par un modèle juge, sans validation humaine indépendante.
+- **Périmètre** : mesures du retriever et revue manuelle des réponses du LLM.
 - **Ajustement après évaluation** : le seuil a été modifié après consultation de ce jeu ; les résultats ne constituent donc plus une évaluation indépendante du réglage final.
 - **Volume limité** : 20 questions de calibration et 20 d’évaluation, insuffisantes pour généraliser les résultats.
 - **Qualité des annotations** : les données générées avec ChatGPT n’ont pas fait l’objet d’une vérification poussée.

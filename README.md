@@ -30,6 +30,13 @@ python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ```
 
+Pour envoyer les requêtes depuis le terminal, installer `curl` s’il est absent (Debian/Ubuntu) :
+
+```bash
+sudo apt update
+sudo apt install curl
+```
+
 Renseigner la clé dans le champ `LLM_API_KEY` du fichier `.env` :
 
 ```dotenv
